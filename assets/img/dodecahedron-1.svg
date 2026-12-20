@@ -1,0 +1,26 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dodecahedron simplified -->
+  <g transform="translate(60,60) rotate(20)">
+    <!-- Central pentagon -->
+    <polygon points="0,-30 29,-9 18,24 -18,24 -29,-9" fill="none" stroke="#6a5acd" stroke-width="1.8" opacity="0.3"/>
+    
+    <!-- Outer pentagons -->
+    <polygon points="0,-30 29,-9 18,24 -18,24 -29,-9" fill="none" stroke="#00f5d4" stroke-width="1.2" opacity="0.2" transform="translate(0,-15) rotate(36)"/>
+    <polygon points="0,-30 29,-9 18,24 -18,24 -29,-9" fill="none" stroke="#4ade80" stroke-width="1.2" opacity="0.2" transform="translate(0,15) rotate(-36)"/>
+    <polygon points="0,-30 29,-9 18,24 -18,24 -29,-9" fill="none" stroke="#a0a0c0" stroke-width="1.2" opacity="0.2" transform="translate(-26,0) rotate(72)"/>
+    <polygon points="0,-30 29,-9 18,24 -18,24 -29,-9" fill="none" stroke="#a0a0c0" stroke-width="1.2" opacity="0.2" transform="translate(26,0) rotate(-72)"/>
+    
+    <!-- Center point -->
+    <circle cx="0" cy="0" r="2.5" fill="#6a5acd" opacity="0.7"/>
+    
+    <!-- Connecting lines -->
+    <line x1="0" y1="-30" x2="0" y2="24" stroke="#a0a0c0" stroke-width="0.6" opacity="0.4"/>
+    <line x1="-29" y1="-9" x2="29" y2="-9" stroke="#a0a0c0" stroke-width="0.6" opacity="0.4"/>
+    
+    <!-- Floating particles -->
+    <circle cx="35" cy="-20" r="1.2" fill="#00f5d4" opacity="0.6"/>
+    <circle cx="-35" cy="-20" r="1.2" fill="#6a5acd" opacity="0.6"/>
+    <circle cx="0" cy="35" r="1" fill="#4ade80" opacity="0.5"/>
+    <circle cx="25" cy="25" r="0.8" fill="#a0a0c0" opacity="0.4"/>
+  </g>
+</svg>

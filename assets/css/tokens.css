@@ -1,0 +1,68 @@
+/* ============================================================
+   Design tokens — Bramwel portfolio
+   Source: /root/portfolio/design/spec.md ("Quantum Interface")
+           + portfolio-home.html mockup (final design set)
+   ============================================================ */
+:root {
+  /* Color palette */
+  --color-bg: #0a0a12;
+  --color-surface: #121220;
+  --color-surface-alt: #1a1a2e;
+  --color-text-primary: #e6e6f0;
+  --color-text-secondary: #a0a0c0;
+  --color-text-muted: #8f8fb0;
+  --color-accent-primary: #6a5acd;   /* electric purple */
+  --color-accent-secondary: #4fc3f7; /* quantum blue */
+  --color-accent-tertiary: #ff7043;  /* warm orange (CTAs, attention) */
+  --color-success: #66bb6a;
+  --color-error: #ef5350;
+
+  /* Derived */
+  --color-border: #30304d;
+  --color-border-soft: rgba(160, 160, 192, 0.14);
+  --color-border-strong: rgba(106, 90, 205, 0.55);
+  --glow-indigo: rgba(106, 90, 205, 0.4);
+  --glow-blue: rgba(79, 195, 247, 0.35);
+  --grad-accent: linear-gradient(135deg, #6a5acd, #5a4ac9);
+  --grad-title: linear-gradient(135deg, var(--color-text-primary), var(--color-accent-secondary));
+
+  /* Typography (final spec: Inter + JetBrains Mono) */
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Spacing (8px rhythm) */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-xxl: 4rem;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 999px;
+
+  /* Elevation (layered depth system) */
+  --shadow-sm: 0 4px 8px rgba(10, 10, 18, 0.35);
+  --shadow-md: 0 8px 20px rgba(10, 10, 18, 0.45);
+  --shadow-lg: 0 16px 40px rgba(10, 10, 18, 0.55);
+
+  /* Transitions */
+  --transition-all: all 0.3s cubic-bezier(0.17, 0.67, 0.88, 1.01);
+  --transition-transform: transform 0.3s cubic-bezier(0.17, 0.67, 0.88, 1.01);
+
+  /* Layout */
+  --container: 1200px;
+  --nav-height: 64px;
+
+  /* Heatmap levels — from github-activity.html mockup */
+  --hm-0: var(--color-surface-alt);
+  --hm-1: #4fc3f7;
+  --hm-2: #6a5acd;
+  --hm-3: #ff7043;
+  --hm-4: #66bb6a;
+}

@@ -1,362 +1,691 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patricia Olivarez Mercado | Mathematician & AI Specialist</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .heading-font {
-            font-family: 'Playfair Display', serif;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        .section-bg {
-            background-color: #f8fafc;
-        }
-        .card-hover {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .skill-bar {
-            height: 8px;
-            border-radius: 4px;
-            background-color: #e2e8f0;
-            overflow: hidden;
-        }
-        .skill-progress {
-            height: 100%;
-            border-radius: 4px;
-            transition: width 1s ease-in-out;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bramwel Juma Barasa | Full-Stack Software Engineer</title>
+  <meta name="description" content="Bramwel Juma Barasa (Jaynius), full-stack software engineer in Kenya. I build production systems end to end, from Spring Boot APIs to React interfaces, and I keep them running.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a12">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; object-src 'none'">
+  <meta property="og:title" content="Bramwel Juma Barasa | Full-Stack Software Engineer">
+  <meta property="og:description" content="Production systems end to end: Spring Boot APIs, React interfaces, mobile apps. POS platform, AI agent tooling, trading signals. Built in Kenya.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <!-- Preload the self-hosted fonts: with font-display: optional a font must
+       arrive inside the ~100ms block period or the fallback is kept for the
+       page view. Preloading makes the real fonts land in time and removes
+       the swap-in layout shift (QA D5 / CLS). -->
+  <link rel="preload" href="assets/fonts/inter-300-a5c409e2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrainsmono-400-cc27b304.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="bg-white text-gray-800">
-    <!-- Navigation -->
-    <nav class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-xl font-bold heading-font text-indigo-700">Patricia Olivarez</a>
-            <div class="hidden md:flex space-x-8">
-                <a href="#about" class="text-gray-600 hover:text-indigo-600 transition">About</a>
-                <a href="#projects" class="text-gray-600 hover:text-indigo-600 transition">Projects</a>
-                <a href="#publications" class="text-gray-600 hover:text-indigo-600 transition">Publications</a>
-                <a href="#contact" class="text-gray-600 hover:text-indigo-600 transition">Contact</a>
-            </div>
-            <div class="md:hidden">
-                <button id="menu-toggle" class="text-gray-600 focus:outline-none">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pt-2 pb-4 space-y-3 shadow-md">
-            <a href="#about" class="block text-gray-600 hover:text-indigo-600 transition">About</a>
-            <a href="#projects" class="block text-gray-600 hover:text-indigo-600 transition">Projects</a>
-            <a href="#publications" class="block text-gray-600 hover:text-indigo-600 transition">Publications</a>
-            <a href="#contact" class="block text-gray-600 hover:text-indigo-600 transition">Contact</a>
-        </div>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="progress-bar" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <nav class="nav__pill" aria-label="Primary">
+      <a class="nav__brand" href="#top">Bramwel</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <ul class="nav__links" id="nav-links" hidden>
+        <li><a class="nav__link" href="#projects">Work</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li>
+          <a class="nav__icon" href="https://github.com/Jaynius" rel="noopener noreferrer" target="_blank" aria-label="GitHub profile">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+        </li>
+      </ul>
     </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="gradient-bg text-white py-20 md:py-28">
-        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
-            <div class="md:w-1/2 mb-10 md:mb-0">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4 heading-font">Patricia Olivarez Mercado</h1>
-                <h2 class="text-2xl md:text-3xl mb-6 font-light">Mathematician | AI Data Specialist | Researcher</h2>
-                <p class="text-lg mb-8 max-w-lg">I'm a research-driven mathematician and AI data specialist passionate about ensuring mathematical integrity in artificial intelligence systems.</p>
-                <div class="flex space-x-4">
-                    <a href="#contact" class="bg-white text-indigo-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">Get in Touch</a>
-                    <a href="#" class="border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-indigo-700 transition">View Resume</a>
-                </div>
-            </div>
-            <div class="md:w-1/2 flex justify-center">
-                <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white shadow-xl">
-                    <div class="w-full h-full bg-indigo-300 flex items-center justify-center">
-                        <i class="fas fa-user-alt text-white text-6xl"></i>
-                    </div>
-                </div>
-            </div>
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <span class="hero__pulse" aria-hidden="true"></span>
+            Bramwel Juma Barasa <span aria-hidden="true">·</span> Full-Stack Software Engineer
+          </p>
+          <h1 class="hero__title">I build software that holds up in production.</h1>
+          <p class="hero__bio">
+            I'm a full-stack engineer from Kenya. My work runs from a live POS platform
+            to mission control for AI agents.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">
+              View my work
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--secondary" href="#contact">Get in touch</a>
+          </div>
+          <p class="hero__note"><span>github:</span> jaynius <span>·</span> kenya <span>·</span> currently shipping: vendapay + AgentOS</p>
         </div>
+
+        <div class="hero__viz" aria-hidden="true">
+          <div class="cube__ring cube__ring--2"></div>
+          <div class="cube__ring"></div>
+          <div class="cube">
+            <div class="cube__face cube__face--front"></div>
+            <div class="cube__face cube__face--back"></div>
+            <div class="cube__face cube__face--right"></div>
+            <div class="cube__face cube__face--left"></div>
+            <div class="cube__face cube__face--top"></div>
+            <div class="cube__face cube__face--bottom"></div>
+          </div>
+          <div class="cube__core"></div>
+          <div class="particle particle--1"></div>
+          <div class="particle particle--2"></div>
+          <div class="particle particle--3"></div>
+          <div class="particle particle--4"></div>
+          <div class="particle particle--5"></div>
+        </div>
+      </div>
+
+      <div class="decor decor--1"><img src="assets/img/cube-1.svg" alt="" width="64" height="64"></div>
+      <div class="decor decor--2"><img src="assets/img/tetrahedron-1.svg" alt="" width="44" height="44"></div>
+      <div class="decor decor--3"><img src="assets/img/dodecahedron-1.svg" alt="" width="52" height="52"></div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-16 md:py-24 section-bg">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center heading-font">About Me</h2>
-            <div class="flex flex-col md:flex-row gap-10">
-                <div class="md:w-1/2">
-                    <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
-                        <h3 class="text-xl font-bold mb-4 text-indigo-700">Education & Experience</h3>
-                        <div class="space-y-6">
-                            <div>
-                                <h4 class="font-semibold text-lg">M.Sc. Mathematics</h4>
-                                <p class="text-gray-600">University of Illinois at Chicago</p>
-                                <p class="text-gray-500 text-sm">Graduated: 2020</p>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-lg">B.Sc. Mathematics</h4>
-                                <p class="text-gray-600">Northeastern Illinois University</p>
-                                <p class="text-gray-500 text-sm">Graduated: 2017</p>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-lg">Over 5 years experience</h4>
-                                <p class="text-gray-600">Academic and applied mathematical research</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="md:w-1/2">
-                    <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
-                        <h3 class="text-xl font-bold mb-4 text-indigo-700">Skills & Expertise</h3>
-                        <div class="space-y-4">
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="font-medium">Mathematical Modeling</span>
-                                    <span class="text-gray-600">Expert</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress bg-indigo-600" style="width: 95%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="font-medium">AI Data Evaluation</span>
-                                    <span class="text-gray-600">Advanced</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress bg-indigo-600" style="width: 85%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="font-medium">Python Programming</span>
-                                    <span class="text-gray-600">Advanced</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress bg-indigo-600" style="width: 80%"></div>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="font-medium">Machine Learning</span>
-                                    <span class="text-gray-600">Intermediate</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress bg-indigo-600" style="width: 70%"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mt-6">
-                            <h4 class="font-semibold mb-2">Languages</h4>
-                            <div class="flex space-x-4">
-                                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">English (Fluent)</span>
-                                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm">Spanish (Intermediate)</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- ================= ABOUT ================= -->
+    <section class="section section--alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / about</span>
+          <h2 class="section-title" id="about-title">The short version</h2>
         </div>
+        <div class="about__grid about__grid--split">
+          <div class="about__narrative reveal">
+            <p>
+              I'm Bramwel Juma Barasa, a full-stack software engineer based in Kenya.
+              I build production systems end to end: Spring Boot backends, React interfaces,
+              React Native apps. My flagship is <strong>VendaPay</strong>, a POS and inventory
+              platform live at <a href="https://vendapay.app" rel="noopener noreferrer" target="_blank">vendapay.app</a>.
+            </p>
+            <p>
+              I came up through IT support and systems administration. Keeping county networks
+              and enterprise systems running in Kakamega taught me <strong>what breaks in
+              production and what it takes to prevent it</strong>. Freelance Java work on Upwork
+              and an internship at CodeApha turned that foundation into a building career.
+            </p>
+            <p>
+              These days I'm deep into AI agent tooling and quant experiments.
+              <strong>AgentOS</strong> is my open-source operations center for AI workforces, and
+              <strong>Sweep Signal Pro</strong> watches live Binance markets for trading setups.
+              Off the keyboard: Linux, chess, and DIY tech projects.
+            </p>
+          </div>
+
+          <div class="facts reveal" data-delay="1">
+            <img class="facts__avatar" src="assets/img/avatar.jpg" alt="Bramwel Juma Barasa" width="88" height="88">
+            <p class="facts__name">Bramwel Juma Barasa</p>
+            <p class="facts__handle">@Jaynius</p>
+            <ul class="facts__list">
+              <li><span class="facts__dot" aria-hidden="true">▸</span><span>Based in <b>Kenya</b></span></li>
+              <li><span class="facts__dot" aria-hidden="true">▸</span><span><b>BSc Computer Science</b>, Multimedia University of Kenya</span></li>
+              <li><span class="facts__dot" aria-hidden="true">▸</span><span><b>Google IT Support</b> Professional Certificate</span></li>
+              <li><span class="facts__dot" aria-hidden="true">▸</span><span>GitHub: Jaynius, <b>45 public repos</b></span></li>
+              <li><span class="facts__dot" aria-hidden="true">▸</span><span>Flagship: <b>VendaPay</b>, live at vendapay.app</span></li>
+            </ul>
+            <p class="facts__interests">Linux · chess · DIY tech projects · quant trading</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-16 md:py-24">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center heading-font">Projects & Research</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
-                    <div class="h-48 bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center">
-                        <i class="fas fa-robot text-white text-5xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">AI Dataset Verification</h3>
-                        <p class="text-gray-600 mb-4">Designed and validated large-scale math datasets for AI model training.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">Python</span>
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">Pandas</span>
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">TensorFlow</span>
-                        </div>
-                        <a href="#" class="text-indigo-600 font-medium hover:text-indigo-800 transition">View Project →</a>
-                    </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
-                    <div class="h-48 bg-gradient-to-r from-blue-500 to-teal-400 flex items-center justify-center">
-                        <i class="fas fa-project-diagram text-white text-5xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Probabilistic Graph Theory</h3>
-                        <p class="text-gray-600 mb-4">Co-authored paper on clustering algorithms for AI applications.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">Research</span>
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">Graph Theory</span>
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">AI Clustering</span>
-                        </div>
-                        <a href="#" class="text-indigo-600 font-medium hover:text-indigo-800 transition">View Project →</a>
-                    </div>
-                </div>
-                
-                <!-- Project 3 -->
-                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
-                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
-                        <i class="fas fa-chart-line text-white text-5xl"></i>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Nonlinear Systems Optimization</h3>
-                        <p class="text-gray-600 mb-4">Master's thesis applying optimization methods in AI and Data Science.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">Optimization</span>
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">MATLAB</span>
-                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-sm">Data Science</span>
-                        </div>
-                        <a href="#" class="text-indigo-600 font-medium hover:text-indigo-800 transition">View Project →</a>
-                    </div>
-                </div>
-            </div>
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / experience</span>
+          <h2 class="section-title" id="exp-title">Where I've worked</h2>
         </div>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <article class="timeline__card">
+              <div class="timeline__head">
+                <h3 class="timeline__role">Full-stack Engineer Intern <span class="timeline__org">· CodeApha</span></h3>
+                <p class="timeline__when">2024</p>
+              </div>
+              <ul class="timeline__points">
+                <li>Built and maintained Java applications, wiring in third-party APIs and services.</li>
+                <li>Optimized application code for faster load times.</li>
+                <li>Shipped in agile sprints with code reviews, and handled documentation and user support.</li>
+              </ul>
+            </article>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <article class="timeline__card">
+              <div class="timeline__head">
+                <h3 class="timeline__role">Freelance Java Developer <span class="timeline__org">· Upwork</span></h3>
+                <p class="timeline__when">2023 &ndash; 2024</p>
+              </div>
+              <ul class="timeline__points">
+                <li>Built RESTful APIs with Java and Spring Boot for client projects.</li>
+                <li>Covered releases with unit and integration tests.</li>
+                <li>Turned client requirements into working, maintainable software.</li>
+              </ul>
+            </article>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__marker" aria-hidden="true"></span>
+            <article class="timeline__card">
+              <div class="timeline__head">
+                <h3 class="timeline__role">IT Officer Intern <span class="timeline__org">· County Government of Kakamega</span></h3>
+                <p class="timeline__when">2023</p>
+              </div>
+              <ul class="timeline__points">
+                <li>Managed county IT infrastructure and troubleshot networks and systems.</li>
+                <li>Supported enterprise applications and trained staff to use them.</li>
+                <li>Ran security compliance audits and tuned databases.</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- Publications Section -->
-    <section id="publications" class="py-16 md:py-24 section-bg">
-        <div class="container mx-auto px-6">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center heading-font">Publications</h2>
-            <div class="max-w-3xl mx-auto">
-                <div class="bg-white rounded-xl p-6 shadow-lg mb-6 card-hover">
-                    <h3 class="text-xl font-bold mb-2 text-indigo-700">"Nonlinear Optimization Using Lagrangian Multipliers in High-Dimensional Data Spaces"</h3>
-                    <p class="text-gray-600 mb-2">Journal of Mathematical Computing, 18(3), 145–160 (2020)</p>
-                    <p class="text-gray-500">Principal investigator in a research grant focused on "Mathematical Integrity in Machine Reasoning" funded by UIC Research Foundation, 2021–2022.</p>
-                </div>
-                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
-                    <h3 class="text-xl font-bold mb-2 text-indigo-700">"Emergent Patterns in Probabilistic Graph Theory and Their Applications in AI Clustering Algorithms"</h3>
-                    <p class="text-gray-600">Presented at the Midwest Mathematics Symposium, 2019</p>
-                </div>
-            </div>
+    <!-- ================= EDUCATION ================= -->
+    <section class="section section--alt" id="education" aria-labelledby="edu-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / education</span>
+          <h2 class="section-title" id="edu-title">Education and certifications</h2>
         </div>
+        <div class="edu__grid">
+          <article class="edu-card reveal">
+            <div class="edu-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3z" stroke-linejoin="round"/><path d="M5 13.2v4.3c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4.3" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="edu-card__title">BSc Computer Science</h3>
+            <p class="edu-card__org">Multimedia University of Kenya</p>
+            <p class="edu-card__meta">2021 &ndash; 2025</p>
+          </article>
+          <article class="edu-card reveal" data-delay="1">
+            <div class="edu-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-2.5L17 22l-1.5-8" stroke-linejoin="round"/></svg>
+            </div>
+            <h3 class="edu-card__title">Google IT Support Professional Certificate (v2)</h3>
+            <p class="edu-card__org">Coursera</p>
+            <p class="edu-card__meta">2024 &ndash; 2025</p>
+            <p class="edu-card__desc">Covers IT support fundamentals, networking, operating systems, system administration, and security basics.</p>
+            <a class="edu-card__link" href="https://www.credly.com/go/dQxaB7aH" rel="noopener noreferrer" target="_blank">
+              Verify certificate
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 md:py-24">
-        <div class="container mx-auto px-6">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-3xl md:text-4xl font-bold mb-6 heading-font">Let's Collaborate</h2>
-                <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Let's work together on AI systems that think with mathematical precision.</p>
-                
-                <div class="bg-white rounded-xl p-8 shadow-lg max-w-2xl mx-auto">
-                    <div class="mb-8">
-                        <p class="text-lg mb-2"><i class="fas fa-envelope text-indigo-600 mr-2"></i>mercadopatriciaolivarez@gmail.com</p>
-                        <p class="text-gray-600">Available for up to 30 hours/week for remote project work.</p>
-                    </div>
-                    
-                    <div class="flex justify-center space-x-6 mb-8">
-                        <a href="#" class="bg-indigo-100 text-indigo-700 w-12 h-12 rounded-full flex items-center justify-center hover:bg-indigo-200 transition">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="#" class="bg-indigo-100 text-indigo-700 w-12 h-12 rounded-full flex items-center justify-center hover:bg-indigo-200 transition">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="#" class="bg-indigo-100 text-indigo-700 w-12 h-12 rounded-full flex items-center justify-center hover:bg-indigo-200 transition">
-                            <i class="fab fa-researchgate"></i>
-                        </a>
-                    </div>
-                    
-                    <form class="space-y-4 text-left">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <label for="name" class="block text-gray-700 mb-2">Name</label>
-                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            </div>
-                            <div>
-                                <label for="email" class="block text-gray-700 mb-2">Email</label>
-                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            </div>
-                        </div>
-                        <div>
-                            <label for="subject" class="block text-gray-700 mb-2">Subject</label>
-                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-gray-700 mb-2">Message</label>
-                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-                        </div>
-                        <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-indigo-700 transition w-full">Send Message</button>
-                    </form>
-                </div>
-            </div>
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / skills</span>
+          <h2 class="section-title" id="skills-title">What I build with</h2>
+          <p class="section-subtitle">Hover or focus any node to see where it shows up in shipped work.</p>
         </div>
+
+        <div class="skills__layout">
+          <div class="matrix-wrap reveal">
+            <div class="matrix">
+              <div class="matrix__ring"></div>
+              <div class="matrix__ring"></div>
+              <div class="matrix__ring"></div>
+              <div class="matrix__core">
+                <p class="matrix__core-sub">center of gravity</p>
+                <p class="matrix__core-title">Full-Stack Engineer</p>
+              </div>
+
+              <!-- Ring 1: daily drivers -->
+              <button type="button" class="matrix__chip matrix__chip--lang" data-ring="lang" data-name="Java" data-level="daily driver" data-context="The vendapay and online-matatu backends run on Java with Spring Boot." aria-expanded="false">Java</button>
+              <button type="button" class="matrix__chip matrix__chip--lang" data-ring="lang" data-name="Spring Boot" data-level="daily driver" data-context="Production REST services: JWT auth, JPA, optimistic locking on stock updates." aria-expanded="false">Spring Boot</button>
+              <button type="button" class="matrix__chip matrix__chip--lang" data-ring="lang" data-name="TypeScript" data-level="daily driver" data-context="AgentOS, Sweep Signal Pro and Streamly Share ship on TypeScript and React." aria-expanded="false">TypeScript</button>
+              <button type="button" class="matrix__chip matrix__chip--lang" data-ring="lang" data-name="React" data-level="daily driver" data-context="The vendapay dashboard, AgentOS mission control and trading dashboards." aria-expanded="false">React</button>
+              <button type="button" class="matrix__chip matrix__chip--lang" data-ring="lang" data-name="REST APIs" data-level="daily driver" data-context="Designed and integrated APIs since the CodeApha internship; freelance delivery on Upwork." aria-expanded="false">REST APIs</button>
+              <button type="button" class="matrix__chip matrix__chip--lang" data-ring="lang" data-name="MySQL" data-level="daily driver" data-context="Primary datastore for vendapay POS and online-matatu." aria-expanded="false">MySQL</button>
+
+              <!-- Ring 2: build with regularly -->
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="React Native (Expo)" data-level="build with regularly" data-context="The vendapay mobile app for shop floors on the go." aria-expanded="false">React Native (Expo)</button>
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="Next.js" data-level="build with regularly" data-context="AgentOS (everyday-ai-hq) is built with Next.js and TypeScript." aria-expanded="false">Next.js</button>
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="Redux Toolkit" data-level="build with regularly" data-context="State management for the vendapay web dashboard." aria-expanded="false">Redux Toolkit</button>
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="Tailwind CSS" data-level="build with regularly" data-context="Utility-first styling across vendapay web and the TypeScript frontends." aria-expanded="false">Tailwind CSS</button>
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="JPA / Hibernate" data-level="build with regularly" data-context="ORM layer in Spring Boot services with validated DTOs." aria-expanded="false">JPA / Hibernate</button>
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="Spring Security" data-level="build with regularly" data-context="Auth and role-based access for vendapay and online-matatu." aria-expanded="false">Spring Security</button>
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="JWT" data-level="build with regularly" data-context="Token auth for admin and passenger roles, on web and mobile clients." aria-expanded="false">JWT</button>
+              <button type="button" class="matrix__chip" data-ring="fw" data-name="Git" data-level="build with regularly" data-context="45 public repos; freelance and open-source delivery since 2021." aria-expanded="false">Git</button>
+
+              <!-- Ring 3: AI, quant, payments, exploring -->
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="OpenClaw agent ops" data-level="AI and quant" data-context="AgentOS runs teams of AI digital workers on the OpenClaw runtime." aria-expanded="false">OpenClaw agent ops</button>
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="WebSocket market data" data-level="AI and quant" data-context="Sweep Signal Pro streams BTCUSDT 15-minute candles from Binance Futures." aria-expanded="false">WebSocket market data</button>
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="Trading-signal tooling" data-level="AI and quant" data-context="Liquidity-sweep detection with explicit rules, risk panel and signal history." aria-expanded="false">Trading-signal tooling</button>
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="ML / NLP in Python" data-level="AI and quant" data-context="Coursework and Jupyter experiments: NLP tasks and applied ML." aria-expanded="false">ML / NLP in Python</button>
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="M-Pesa STK Push" data-level="payments" data-context="Lipa Na M-Pesa checkout flows in vendapay." aria-expanded="false">M-Pesa STK Push</button>
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="PesaPal" data-level="payments" data-context="PesaPal payment-gateway integration work." aria-expanded="false">PesaPal</button>
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="Rust" data-level="exploring" data-context="Working through the Rust book and exercises." aria-expanded="false">Rust</button>
+              <button type="button" class="matrix__chip" data-ring="plat" data-name="Applied machine learning" data-level="exploring" data-context="Exploring models alongside the quant and agent tooling." aria-expanded="false">Applied machine learning</button>
+            </div>
+
+            <div class="matrix__legend" aria-hidden="true">
+              <span><i class="lg-lang"></i> daily drivers</span>
+              <span><i class="lg-fw"></i> build with regularly</span>
+              <span><i class="lg-plat"></i> AI · quant · payments · exploring</span>
+            </div>
+
+            <div class="skill-detail" role="status" aria-live="polite">
+              <p class="skill-detail__name"></p>
+              <p class="skill-detail__level"></p>
+              <p class="skill-detail__ctx">Select a skill node to see where it shows up in shipped work.</p>
+            </div>
+          </div>
+
+          <!-- Fallback for narrow screens / no-JS: grouped chips -->
+          <div class="skills__groups reveal">
+            <div class="skills__group">
+              <h3>Daily drivers</h3>
+              <div class="chip-row">
+                <span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">REST APIs</span><span class="chip">MySQL</span>
+              </div>
+            </div>
+            <div class="skills__group">
+              <h3>Build with regularly</h3>
+              <div class="chip-row">
+                <span class="chip">React Native (Expo)</span><span class="chip">Next.js</span><span class="chip">Redux Toolkit</span><span class="chip">Tailwind CSS</span><span class="chip">JPA/Hibernate</span><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">Git</span>
+              </div>
+            </div>
+            <div class="skills__group">
+              <h3>AI, quant and payments</h3>
+              <div class="chip-row">
+                <span class="chip">OpenClaw agent ops</span><span class="chip">WebSocket market data</span><span class="chip">Trading-signal tooling</span><span class="chip">ML/NLP in Python</span><span class="chip">M-Pesa STK Push</span><span class="chip">PesaPal</span>
+              </div>
+            </div>
+            <div class="skills__group">
+              <h3>Exploring</h3>
+              <div class="chip-row">
+                <span class="chip">Rust</span><span class="chip">Applied machine learning</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="foundation reveal">
+            <p class="foundation__intro">
+              I came up through <strong>IT support and systems administration</strong>. Keeping county
+              networks and enterprise systems running taught me what breaks in production and what
+              it takes to prevent it. That foundation is part of every system I build.
+            </p>
+            <div class="foundation__cols">
+              <div>
+                <h3>Systems foundation</h3>
+                <div class="chip-row" role="list" aria-label="Systems foundation skills">
+                  <span class="chip" role="listitem">Linux</span>
+                  <span class="chip" role="listitem">Networking</span>
+                  <span class="chip" role="listitem">System administration</span>
+                  <span class="chip" role="listitem">VoIP and unified communications</span>
+                  <span class="chip" role="listitem">IT support automation</span>
+                  <span class="chip" role="listitem">Troubleshooting</span>
+                </div>
+              </div>
+              <div>
+                <h3>Practices</h3>
+                <div class="chip-row" role="list" aria-label="Engineering practices">
+                  <span class="chip" role="listitem">Agile sprints</span>
+                  <span class="chip" role="listitem">Code reviews</span>
+                  <span class="chip" role="listitem">Unit and integration testing</span>
+                  <span class="chip" role="listitem">Technical documentation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8">
-        <div class="container mx-auto px-6 text-center">
-            <p>© 2023 Patricia Olivarez Mercado. All rights reserved.</p>
+    <!-- ================= PROJECTS ================= -->
+    <section class="section section--alt" id="projects" aria-labelledby="proj-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / selected work</span>
+          <h2 class="section-title" id="proj-title">Things I've shipped</h2>
+          <p class="section-subtitle">A live POS platform, mission control for AI agents, transit tooling, and quant instruments.</p>
         </div>
-    </footer>
 
-    <script>
-        // Mobile menu toggle
-        document.getElementById('menu-toggle').addEventListener('click', function() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        });
+        <div class="bento">
+          <!-- vendapay -->
+          <article class="project-card project-card--large reveal" data-repo="vendapay">
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__content">
+              <div class="project-card__head">
+                <span class="project-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4" stroke-linecap="round"/></svg>
+                </span>
+                <h3 class="project-card__title">VendaPay</h3>
+                <span class="project-card__badge project-card__badge--live">Live · Flagship</span>
+              </div>
+              <p class="project-card__desc">
+                POS and inventory platform running live at vendapay.app. A multi-store system I built
+                and run in production: cashiers scan barcodes, take M-Pesa payments through STK push,
+                and print thermal receipts. Managers track stock across stores with low-stock alerts,
+                expiry tracking, and audit logs.
+              </p>
+              <div class="project-card__tech" aria-label="Tech stack">
+                <span class="chip">Java</span><span class="chip">Spring Boot 3</span><span class="chip">React 18</span><span class="chip">Redux Toolkit</span><span class="chip">React Native</span><span class="chip">MySQL</span><span class="chip">Tailwind CSS</span><span class="chip">M-Pesa</span>
+              </div>
+              <div class="project-card__links">
+                <a class="plink plink--demo" href="https://vendapay.app" rel="noopener noreferrer" target="_blank">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Live demo
+                </a>
+                <span class="project-card__meta"><span data-meta="stars"></span><span data-meta="pushed"></span></span>
+              </div>
+            </div>
+          </article>
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    const mobileMenu = document.getElementById('mobile-menu');
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                }
-            });
-        });
+          <!-- everyday-ai-hq / AgentOS -->
+          <article class="project-card project-card--large reveal" data-delay="1" data-repo="everyday-ai-hq">
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__content">
+              <div class="project-card__head">
+                <span class="project-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 12h.01M15 12h.01M12 3v4M9 16h6" stroke-linecap="round"/></svg>
+                </span>
+                <h3 class="project-card__title"><a href="https://github.com/Jaynius/everyday-ai-hq" rel="noopener noreferrer" target="_blank">Everyday AI (AgentOS)</a></h3>
+                <span class="project-card__badge project-card__badge--blue">Open source · Live site</span>
+              </div>
+              <p class="project-card__desc">
+                Mission control for teams of AI agents. An open-source operating layer powered by the
+                OpenClaw runtime: create workspaces, give each worker an identity, policies, and model
+                access, then assign immediate, scheduled, or recurring work. Live transcripts, token
+                usage, and outputs are inspectable, and humans keep approval control over sensitive actions.
+              </p>
+              <div class="project-card__tech" aria-label="Tech stack">
+                <span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">OpenClaw</span><span class="chip">Node.js</span>
+              </div>
+              <div class="project-card__links">
+                <a class="plink plink--demo" href="https://agentos.sapienx.app/" rel="noopener noreferrer" target="_blank">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Live demo
+                </a>
+                <a class="plink plink--repo" href="https://github.com/Jaynius/everyday-ai-hq" rel="noopener noreferrer" target="_blank">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  View code
+                </a>
+                <a class="plink plink--repo" href="https://youtu.be/ribFHZuKRos" rel="noopener noreferrer" target="_blank">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 8 6 4-6 4V8z" stroke-linejoin="round"/><rect x="2" y="4" width="20" height="16" rx="3"/></svg>
+                  Demo video
+                </a>
+                <span class="project-card__meta"><span data-meta="stars"></span><span data-meta="pushed"></span></span>
+              </div>
+            </div>
+          </article>
 
-        // Animate skill bars on scroll
-        const observerOptions = {
-            threshold: 0.5
-        };
+          <!-- online-matatu -->
+          <article class="project-card project-card--medium reveal" data-repo="online-matatu">
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__content">
+              <div class="project-card__head">
+                <span class="project-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 9h16M8 21l1.5-4M16 21l-1.5-4M8 13h.01M16 13h.01" stroke-linecap="round"/></svg>
+                </span>
+                <h3 class="project-card__title"><a href="https://github.com/Jaynius/online-matatu" rel="noopener noreferrer" target="_blank">Online Matatu</a></h3>
+                <span class="project-card__badge project-card__badge--muted">Full-stack · Prototype</span>
+              </div>
+              <p class="project-card__desc">
+                Booking and fleet management for Kenya's matatu transit. Operators manage vehicles,
+                routes, and fares; passengers book specific seats and pay, with confirmation codes
+                and payment records. Admin and passenger roles are separated by JWT auth, and GPS
+                locations are tracked per vehicle.
+              </p>
+              <div class="project-card__tech" aria-label="Tech stack">
+                <span class="chip">Java 21</span><span class="chip">Spring Boot 3</span><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">JPA</span><span class="chip">JavaScript</span>
+              </div>
+              <div class="project-card__links">
+                <a class="plink plink--repo" href="https://github.com/Jaynius/online-matatu" rel="noopener noreferrer" target="_blank">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  View code
+                </a>
+                <span class="project-card__meta"><span data-meta="stars"></span><span data-meta="pushed"></span></span>
+              </div>
+            </div>
+          </article>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const skillBars = entry.target.querySelectorAll('.skill-progress');
-                    skillBars.forEach(bar => {
-                        const width = bar.style.width;
-                        bar.style.width = '0';
-                        setTimeout(() => {
-                            bar.style.width = width;
-                        }, 300);
-                    });
-                }
-            });
-        }, observerOptions);
+          <!-- sweep-signal-pro -->
+          <article class="project-card project-card--medium reveal" data-delay="1" data-repo="sweep-signal-pro">
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__content">
+              <div class="project-card__head">
+                <span class="project-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 3 5-8 4 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18" stroke-linecap="round"/></svg>
+                </span>
+                <h3 class="project-card__title">Sweep Signal Pro</h3>
+                <span class="project-card__badge project-card__badge--orange">Quant · Working prototype</span>
+              </div>
+              <p class="project-card__desc">
+                Live liquidity-sweep signals from Binance Futures. Streams BTCUSDT 15-minute candles
+                over WebSocket, flags sweeps above swing highs when a candle closes with a rejection
+                wick, then shows the active signal, strategy parameters, a risk panel, and signal history.
+              </p>
+              <div class="project-card__tech" aria-label="Tech stack">
+                <span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">TanStack Query</span><span class="chip">WebSockets</span><span class="chip">Tailwind CSS</span><span class="chip">shadcn/ui</span>
+              </div>
+              <div class="project-card__links">
+                <span class="project-card__meta"><span data-meta="stars"></span><span data-meta="pushed"></span></span>
+              </div>
+            </div>
+          </article>
 
-        const aboutSection = document.getElementById('about');
-        if (aboutSection) {
-            observer.observe(aboutSection);
-        }
-    </script>
+          <!-- streamly-share -->
+          <article class="project-card project-card--wide reveal" data-repo="streamly-share">
+            <div class="project-card__glow" aria-hidden="true"></div>
+            <div class="project-card__content project-card__content--row">
+              <div class="project-card__main">
+                <div class="project-card__head">
+                  <span class="project-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3" stroke-linejoin="round"/></svg>
+                  </span>
+                  <h3 class="project-card__title">Streamly Share</h3>
+                  <span class="project-card__badge project-card__badge--muted">Frontend · Concept</span>
+                </div>
+                <p class="project-card__desc">
+                  A video streaming platform concept with premium gating: category browsing, watch pages,
+                  comments and ratings, sign-in flows, and an admin surface. Built as a frontend prototype
+                  with mock data to work out the product shape before committing to a backend.
+                </p>
+              </div>
+              <div class="project-card__side">
+                <div class="project-card__tech" aria-label="Tech stack">
+                  <span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">shadcn/ui</span>
+                </div>
+                <div class="project-card__links">
+                  <span class="project-card__meta"><span data-meta="stars"></span><span data-meta="pushed"></span></span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GITHUB ACTIVITY ================= -->
+    <section class="section" id="github" aria-labelledby="gh-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 / github</span>
+          <h2 class="section-title" id="gh-title">On GitHub</h2>
+          <p class="section-subtitle">What I've been building lately, straight from GitHub.</p>
+        </div>
+
+        <div class="gh__grid">
+          <div class="panel reveal">
+            <h3 class="panel__title">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              Contribution activity for github.com/Jaynius <span id="gh-generated"></span>
+            </h3>
+            <figure id="heatmap-wrap" role="img" aria-label="Contribution heatmap for the last year">
+              <div class="heatmap" id="heatmap">
+                <p class="form__hint" id="gh-loading">Loading GitHub activity&hellip;</p>
+                <noscript>
+                  <p class="form__hint">
+                    GitHub activity is unavailable right now. See
+                    <a href="https://github.com/Jaynius" rel="noopener noreferrer" target="_blank">github.com/Jaynius</a>
+                    directly.
+                  </p>
+                </noscript>
+              </div>
+              <div class="heatmap__footer">
+                <p class="heatmap__total"><b id="gh-total">&ndash;</b> contributions in the last year · busiest day: <span id="gh-best">&ndash;</span></p>
+                <p class="heatmap__legend" aria-hidden="true">
+                  Less
+                  <i class="lg0"></i><i class="lg1"></i><i class="lg2"></i><i class="lg3"></i><i class="lg4"></i>
+                  More
+                </p>
+              </div>
+            </figure>
+          </div>
+
+          <div class="stat-stack reveal" data-delay="1">
+            <div class="stat">
+              <span class="stat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" stroke-linejoin="round"/></svg>
+              </span>
+              <span><span class="stat__num" id="gh-repos" data-count="45">45</span><br><span class="stat__label">Public repos</span></span>
+            </div>
+            <div class="stat">
+              <span class="stat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 3 5-8 4 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span><span class="stat__num" id="gh-contributions" data-count="65">65</span><br><span class="stat__label">Contributions (last year)</span></span>
+            </div>
+            <div class="stat">
+              <span class="stat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="8" r="2.4"/><path d="M6 8.4v7.2M8.4 6.6 15.6 7.6" stroke-linecap="round"/></svg>
+              </span>
+              <span><span class="stat__num" id="gh-activedays" data-count="20">20</span><br><span class="stat__label">Active days (last year)</span></span>
+            </div>
+            <div class="stat">
+              <span class="stat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.6-3.2 3.2-5 6.2-5s5.6 1.8 6.2 5M16 5.5a3 3 0 0 1 0 5.6M18.5 15.2c1.6.7 2.7 2.2 3 4.3" stroke-linecap="round"/></svg>
+              </span>
+              <span><span class="stat__num" id="gh-followers" data-count="8">8</span><br><span class="stat__label">Followers · following 13</span></span>
+            </div>
+            <div class="stat">
+              <span class="stat__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
+              </span>
+              <span><span class="stat__num"><span id="gh-years-coding">5</span><span class="stat__suffix"> yrs</span></span><br><span class="stat__label">On GitHub since <span id="gh-since">2021</span> · active <span id="gh-years">2021 &rarr; 2026</span></span></span>
+            </div>
+          </div>
+
+          <p class="gh-note">Build-time snapshot of public data · no tokens, no client-side credentials · refresh with <code>scripts/fetch_github_data.py</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">07 / contact</span>
+          <h2 class="section-title" id="contact-title">Say hello</h2>
+          <p class="section-subtitle">Working on something interesting, or want to talk shop? Email is the fastest way to reach me.</p>
+        </div>
+
+        <div class="contact__grid">
+          <form class="form reveal" id="contact-form" novalidate>
+            <div class="form__group">
+              <label class="form__label" for="cf-name">Name</label>
+              <input class="form__input" id="cf-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form__group">
+              <label class="form__label" for="cf-email">Email</label>
+              <input class="form__input" id="cf-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form__group">
+              <label class="form__label" for="cf-message">Message</label>
+              <textarea class="form__textarea" id="cf-message" name="message" required></textarea>
+            </div>
+            <div>
+              <button class="btn btn--primary" type="submit">
+                Email me
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="form__hint">This opens your email app with a pre-filled message (no data is sent from this site).</p>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="contact-card reveal" data-delay="1" aria-label="Direct contact details">
+            <h3>Direct lines</h3>
+            <ul class="contact-list">
+              <li>
+                <a href="mailto:bramweljumab@gmail.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7" stroke-linecap="round"/></svg>
+                  <code>bramweljumab@gmail.com</code>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Jaynius" rel="noopener noreferrer" target="_blank">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                  <code>github.com/Jaynius</code>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/barasabram22-dev/" rel="noopener noreferrer" target="_blank">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                  <code>LinkedIn</code>
+                </a>
+              </li>
+              <li>
+                <span class="plain">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6"/></svg>
+                  <code>Kenya</code>
+                </span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__brand">&lt;/&gt; bramwel · jaynius</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#projects">Work</a>
+        <a href="#education">Education</a>
+        <a href="#github">GitHub activity</a>
+        <a href="https://github.com/Jaynius" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/barasabram22-dev/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+        <a href="mailto:bramweljumab@gmail.com">Email</a>
+        <a href="#top">Back to top</a>
+      </nav>
+      <p>Built with plain HTML, CSS and JavaScript. No frameworks, no trackers, no third-party requests.</p>
+      <p>&copy; 2026 Bramwel Juma Barasa · Kenya</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top" data-show="0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="heatmap__tip" aria-hidden="true"></div>
+
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
