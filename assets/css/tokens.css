@@ -1,35 +1,49 @@
 /* ============================================================
    Design tokens — Bramwel portfolio
-   Source: /root/portfolio/design/spec.md ("Quantum Interface")
-           + portfolio-home.html mockup (final design set)
+   NEON CYBERPUNK system (founder reference):
+   /root/portfolio/design/jarvis/reference/REFERENCE-SPEC.md
+   + /root/portfolio/design/jarvis/spec-neon-cyberpunk.md
    ============================================================ */
 :root {
-  /* Color palette */
-  --color-bg: #0a0a12;
-  --color-surface: #121220;
-  --color-surface-alt: #1a1a2e;
-  --color-text-primary: #e6e6f0;
-  --color-text-secondary: #a0a0c0;
-  --color-text-muted: #8f8fb0;
-  --color-accent-primary: #6a5acd;   /* electric purple */
-  --color-accent-secondary: #4fc3f7; /* quantum blue */
-  --color-accent-tertiary: #ff7043;  /* warm orange (CTAs, attention) */
-  --color-success: #66bb6a;
-  --color-error: #ef5350;
+  /* Color palette — pure-black canvas, cyan + magenta neon */
+  --color-bg: #000000;
+  --color-surface: #05060A;
+  --color-surface-alt: #0A0C14;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #7C848F;
+  --color-accent-primary: #00E5FF;   /* electric cyan */
+  --color-accent-secondary: #D946EF; /* magenta */
+  --color-accent-tertiary: #00BFFF;  /* deep azure (CTAs, attention) */
+  --color-neon-azure: #00BFFF;
+  --color-neon-violet: #A855F7;
+  --color-neon-pink: #F472B6;
+  --color-neon-deeppink: #C026D3;
+  --color-success: #4ADE80;
+  --color-error: #F87171;
 
   /* Derived */
-  --color-border: #30304d;
-  --color-border-soft: rgba(160, 160, 192, 0.14);
-  --color-border-strong: rgba(106, 90, 205, 0.55);
-  --glow-indigo: rgba(106, 90, 205, 0.4);
-  --glow-blue: rgba(79, 195, 247, 0.35);
-  --grad-accent: linear-gradient(135deg, #6a5acd, #5a4ac9);
-  --grad-title: linear-gradient(135deg, var(--color-text-primary), var(--color-accent-secondary));
+  --color-border: #1C2333;
+  --color-border-soft: rgba(156, 163, 175, 0.14);
+  --color-border-strong: rgba(0, 229, 255, 0.55);
+  --glow-indigo: rgba(217, 70, 239, 0.4);
+  --glow-blue: rgba(0, 229, 255, 0.35);
+  --grad-accent: linear-gradient(135deg, #22D3EE, #2563EB);
+  --grad-magenta: linear-gradient(135deg, #F472B6, #C026D3);
+  --grad-title: linear-gradient(135deg, #FFFFFF, #00E5FF);
 
-  /* Typography (final spec: Inter + JetBrains Mono) */
-  --font-heading: 'Inter', system-ui, sans-serif;
+  /* Neon bloom shadows (reference: 0 0 20-40px at 40-60% opacity) */
+  --bloom-cyan: 0 0 24px rgba(0, 229, 255, 0.45);
+  --bloom-cyan-lg: 0 0 40px rgba(0, 229, 255, 0.5);
+  --bloom-magenta: 0 0 24px rgba(217, 70, 239, 0.4);
+  --bloom-magenta-lg: 0 0 40px rgba(217, 70, 239, 0.5);
+  --bloom-white: 0 0 20px rgba(255, 255, 255, 0.3);
+
+  /* Typography (Space Grotesk headings / Inter body / Anton marquee / JBM HUD) */
+  --font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --font-display: 'Anton', 'Arial Narrow', 'Space Grotesk', sans-serif;
 
   /* Spacing (8px rhythm) */
   --spacing-xs: 0.5rem;
@@ -47,9 +61,9 @@
   --radius-pill: 999px;
 
   /* Elevation (layered depth system) */
-  --shadow-sm: 0 4px 8px rgba(10, 10, 18, 0.35);
-  --shadow-md: 0 8px 20px rgba(10, 10, 18, 0.45);
-  --shadow-lg: 0 16px 40px rgba(10, 10, 18, 0.55);
+  --shadow-sm: 0 4px 8px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.75);
 
   /* Transitions */
   --transition-all: all 0.3s cubic-bezier(0.17, 0.67, 0.88, 1.01);
@@ -59,10 +73,10 @@
   --container: 1200px;
   --nav-height: 64px;
 
-  /* Heatmap levels — from github-activity.html mockup */
-  --hm-0: var(--color-surface-alt);
-  --hm-1: #4fc3f7;
-  --hm-2: #6a5acd;
-  --hm-3: #ff7043;
-  --hm-4: #66bb6a;
+  /* Heatmap / reactor levels — cyan charge ramp */
+  --hm-0: #0A0C14;
+  --hm-1: #0E3A4A;
+  --hm-2: #0E6478;
+  --hm-3: #0093B8;
+  --hm-4: #00E5FF;
 }

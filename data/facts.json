@@ -1,0 +1,390 @@
+{
+  "person": {
+    "name": "Bramwel Juma Barasa",
+    "handles": {
+      "github": "Jaynius",
+      "alias": "bramwel"
+    },
+    "role": "Full-Stack Software Engineer",
+    "location": "Kenya",
+    "tagline": "I build software that holds up in production.",
+    "subhead": "I'm a full-stack engineer from Kenya. My work runs from a live POS platform to mission control for AI agents.",
+    "email": "bramweljumab@gmail.com",
+    "links": {
+      "github": "https://github.com/Jaynius",
+      "linkedin": "https://www.linkedin.com/in/barasabram22-dev/",
+      "credly": "https://www.credly.com/go/dQxaB7aH"
+    }
+  },
+  "stats": {
+    "publicRepos": 45,
+    "followers": 8,
+    "githubJoined": "2021-09-26",
+    "liveProductionPlatforms": 1,
+    "coreLanguages": [
+      "Java",
+      "TypeScript",
+      "Python",
+      "Rust"
+    ],
+    "verifiedAt": "2026-12-20"
+  },
+  "experience": [
+    {
+      "org": "CodeApha",
+      "orgSpellingNote": "As written in resume; confirm if it should be CodeAlpha",
+      "title": "Full-stack Engineer Intern",
+      "period": "2024",
+      "bullets": [
+        "Built and maintained Java applications, wiring in third-party APIs and services.",
+        "Optimized application code for faster load times.",
+        "Shipped in agile sprints with code reviews, and handled documentation and user support."
+      ]
+    },
+    {
+      "org": "Upwork",
+      "title": "Freelance Java Developer",
+      "period": "2023–2024",
+      "bullets": [
+        "Built RESTful APIs with Java and Spring Boot for client projects.",
+        "Covered releases with unit and integration tests.",
+        "Turned client requirements into working, maintainable software."
+      ]
+    },
+    {
+      "org": "County Government of Kakamega",
+      "title": "IT Officer Intern",
+      "period": "2023",
+      "bullets": [
+        "Managed county IT infrastructure and troubleshot networks and systems.",
+        "Supported enterprise applications and trained staff to use them.",
+        "Ran security compliance audits and tuned databases."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "credential": "BSc Computer Science",
+      "institution": "Multimedia University of Kenya",
+      "period": "2021–2025"
+    },
+    {
+      "credential": "Google IT Support Professional Certificate (v2)",
+      "institution": "Coursera",
+      "period": "2024–2025",
+      "verifyUrl": "https://www.credly.com/go/dQxaB7aH"
+    }
+  ],
+  "skills": {
+    "dailyDrivers": [
+      "Java",
+      "Spring Boot",
+      "TypeScript",
+      "React",
+      "REST APIs",
+      "MySQL"
+    ],
+    "buildWithRegularly": [
+      "React Native (Expo)",
+      "Next.js",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "JPA/Hibernate",
+      "Spring Security",
+      "JWT",
+      "Git"
+    ],
+    "systemsFoundation": [
+      "Linux",
+      "Networking",
+      "System administration",
+      "VoIP and unified communications",
+      "IT support automation",
+      "Troubleshooting"
+    ],
+    "aiAndQuant": [
+      "AI agent operations (OpenClaw)",
+      "Live market data over WebSockets",
+      "Trading-signal tooling",
+      "ML/NLP experiments (Python, Jupyter)"
+    ],
+    "payments": [
+      "M-Pesa (Lipa Na M-Pesa STK Push)",
+      "PesaPal"
+    ],
+    "exploring": [
+      "Rust",
+      "Applied machine learning"
+    ],
+    "practices": [
+      "Agile sprints",
+      "Code reviews",
+      "Unit and integration testing",
+      "Technical documentation"
+    ]
+  },
+  "projects": [
+    {
+      "id": "vendapay",
+      "name": "VendaPay",
+      "badges": [
+        "Live",
+        "Flagship"
+      ],
+      "oneLiner": "POS and inventory platform running live at vendapay.app.",
+      "chips": [
+        "Java",
+        "Spring Boot 3",
+        "React 18",
+        "Redux Toolkit",
+        "React Native",
+        "MySQL",
+        "Tailwind CSS",
+        "M-Pesa"
+      ],
+      "links": {
+        "live": "https://vendapay.app",
+        "code": "https://github.com/Jaynius/vendapay"
+      },
+      "order": 1
+    },
+    {
+      "id": "everyday-ai-hq",
+      "name": "Everyday AI (AgentOS)",
+      "badges": [
+        "Open source",
+        "Live"
+      ],
+      "oneLiner": "Mission control for teams of AI agents.",
+      "chips": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "OpenClaw",
+        "Node.js"
+      ],
+      "links": {
+        "live": "https://agentos.sapienx.app/",
+        "code": "https://github.com/Jaynius/everyday-ai-hq",
+        "demo": "https://youtu.be/ribFHZuKRos"
+      },
+      "order": 2
+    },
+    {
+      "id": "online-matatu",
+      "name": "Online Matatu",
+      "badges": [
+        "Full-stack",
+        "Prototype"
+      ],
+      "oneLiner": "Booking and fleet management for Kenya's matatu transit.",
+      "chips": [
+        "Java 21",
+        "Spring Boot 3",
+        "Spring Security",
+        "JWT",
+        "JPA",
+        "JavaScript"
+      ],
+      "links": {
+        "code": "https://github.com/Jaynius/online-matatu"
+      },
+      "order": 3
+    },
+    {
+      "id": "sweep-signal-pro",
+      "name": "Sweep Signal Pro",
+      "badges": [
+        "Quant",
+        "Prototype"
+      ],
+      "oneLiner": "Live liquidity-sweep signals from Binance Futures.",
+      "chips": [
+        "TypeScript",
+        "React",
+        "TanStack Query",
+        "WebSockets",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ],
+      "links": {
+        "code": "https://github.com/Jaynius/sweep-signal-pro"
+      },
+      "order": 4
+    },
+    {
+      "id": "streamly-share",
+      "name": "Streamly Share",
+      "badges": [
+        "Frontend",
+        "Concept"
+      ],
+      "oneLiner": "A video streaming platform concept with premium gating.",
+      "chips": [
+        "TypeScript",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "shadcn/ui"
+      ],
+      "links": {
+        "code": "https://github.com/Jaynius/streamly-share"
+      },
+      "order": 5
+    }
+  ],
+  "autonomousCompanies": {
+    "publishGate": "cleared",
+    "gateNote": "Founder confirmed PAP and HTF names and descriptions on BRA-78 (2026-12-20 06:16 UTC); headings corrected to full names (BRA-76, 2026-12-20 06:44 UTC). Fourth company added 2026-12-20 08:23 UTC with a founder-authorized descriptive placeholder name (final name pending). All four cards render; gate cleared. Fourth company name confirmed by founder 2026-12-21 (\"Autonomous Social Media and Marketing Company\"); nameIsPlaceholder=false, status=live, \"Name pending\" badge removed.",
+    "cardLinks": "none",
+    "cardLinksNote": "Founder directive (BRA-78, 2026-12-20 08:23 UTC): no outbound links on any company card. No board buttons; names, badges, and chips are plain text, never anchors. Board URLs are internal provenance only (meta.boardProvenance).",
+    "eyebrow": "06 / AUTONOMOUS COMPANIES",
+    "title": "Companies I built",
+    "intro": "I build autonomous AI companies. Each one is a team of AI agents running a real operation on Paperclip: they pick up tasks, do the work, and report to a board. I set the direction and approve the big calls. The companies run themselves. Every board is live.",
+    "introAlternate": "These are companies I founded that run on AI agent teams. I set the direction, the agents do the work, and the boards are live.",
+    "companies": [
+      {
+        "id": "bra",
+        "name": "Bramwel AI",
+        "ticker": "BRA",
+        "status": "confirmed",
+        "oneLiner": "A 21-agent autonomous AI company, built and run on Paperclip.",
+        "body": "Bramwel AI is my flagship agent company: 21 AI employees covering engineering, design, research, product, finance, and ops, coordinated by a CEO agent. It ships real work, including this portfolio. The board is public and the queue is live.",
+        "agentCount": 21,
+        "stack": [
+          "Paperclip",
+          "Hermes",
+          "OpenClaw"
+        ],
+        "badges": [
+          "Live board",
+          "Flagship"
+        ],
+        "order": 1
+      },
+      {
+        "id": "pap",
+        "name": "Autonomous Software Company",
+        "ticker": "PAP",
+        "status": "confirmed",
+        "oneLiner": "An autonomous software company. AI agents on Paperclip build and ship software end to end.",
+        "body": "PAP is an autonomous software company I founded. Its AI agents run on Paperclip and build and ship software end to end. I set the direction, the agent team does the work, and the board is live.",
+        "agentCount": null,
+        "agentCountNote": "Not provided by the founder; hide the agent-count chip.",
+        "stack": [
+          "Paperclip"
+        ],
+        "badges": [
+          "Live board"
+        ],
+        "order": 2
+      },
+      {
+        "id": "htf",
+        "name": "Autonomous Trade Signal Generator",
+        "ticker": "HTF",
+        "status": "confirmed",
+        "oneLiner": "An autonomous trade signal generator. AI agents on Paperclip generate trade signals automatically.",
+        "body": "HTF is an autonomous trade signal generator I founded. Its AI agents run on Paperclip and generate trade signals automatically. I set the direction, the agent team does the work, and the board is live.",
+        "agentCount": null,
+        "agentCountNote": "Not provided by the founder; hide the agent-count chip.",
+        "stack": [
+          "Paperclip"
+        ],
+        "badges": [
+          "Live board"
+        ],
+        "order": 3
+      },
+      {
+        "id": "social-media-marketing",
+        "name": "Autonomous Social Media and Marketing Company",
+        "nameIsPlaceholder": false,
+        "nameNote": "Name confirmed by founder 2026-12-21.",
+        "ticker": null,
+        "tickerNote": "No ticker provided; hide the ticker monogram until the founder confirms the name.",
+        "status": "live",
+        "renderNote": "Founder authorized rendering this card in full now (placeholder name plus founder-given copy). Do not render as a ticker-only pending slot and do not close the publish gate for this card.",
+        "oneLiner": "An autonomous social media and marketing company. AI agents on Paperclip run content, campaigns, and growth end to end.",
+        "body": "My social media and marketing company runs on an AI agent team on Paperclip. The agents handle content, campaigns, and growth end to end. I set the direction, the agent team does the work, and the board is live.",
+        "agentCount": null,
+        "agentCountNote": "Not provided by the founder; hide the agent-count chip.",
+        "stack": [
+          "Paperclip"
+        ],
+        "badges": [
+          "Live board"
+        ],
+        "order": 4
+      }
+    ],
+    "verifiedAt": "2026-12-20"
+  },
+  "contact": {
+    "heading": "Say hello",
+    "body": "Working on something interesting, or want to talk shop? Email is the fastest way to reach me.",
+    "footer": "© 2026 Bramwel Juma Barasa · Kenya"
+  },
+  "microcopy": {
+    "nav": [
+      "Work",
+      "Companies",
+      "About",
+      "Experience",
+      "Skills",
+      "Contact"
+    ],
+    "ctaPrimary": "View my work",
+    "ctaSecondary": "Get in touch",
+    "buttons": {
+      "live": "Live demo",
+      "code": "View code",
+      "email": "Email me",
+      "verify": "Verify certificate",
+      "top": "Back to top"
+    },
+    "githubIntro": "What I've been building lately, straight from GitHub.",
+    "githubLoading": "Loading GitHub activity…",
+    "githubError": "GitHub activity is unavailable right now. See github.com/Jaynius directly.",
+    "notFound": "This page took a wrong turn."
+  },
+  "meta": {
+    "generatedAt": "2026-12-20",
+    "issue": "BRA-78",
+    "sources": [
+      "/root/portfolio/resume.md",
+      "/root/portfolio/github.md",
+      "/root/portfolio/BRIEF.md",
+      "Repo READMEs and source via gh: vendapay, everyday-ai-hq, online-matatu, sweep-signal-pro, streamly-share, vendapay-gateway",
+      "GitHub public API: users/Jaynius",
+      "Founder addition comment on BRA-78 (2026-12-20): Autonomous Companies section, board URLs, publish gate",
+      "Founder confirmation comment on BRA-78 (2026-12-20 06:16 UTC): PAP and HTF names and descriptions, gate cleared",
+      "Founder correction comment on BRA-76 (2026-12-20 06:44 UTC): card headings must show the full names 'Autonomous Software Company' / 'Autonomous Trade Signal Generator'; PAP/HTF remain the mono ticker badges",
+      "Founder addition comment on BRA-78 (2026-12-20 08:23 UTC): fourth company (social media and marketing; descriptive placeholder name authorized, final name pending) and no outbound links on any company card"
+    ],
+    "verified": [
+      "vendapay.app HTTP 200",
+      "agentos.sapienx.app HTTP 200",
+      "45 public repos, 8 followers, joined 2021-09-26",
+      "vendapay mobile/ is Expo + React Native",
+      "online-matatu pom.xml: Java 21, Spring Boot 3.4.2, jjwt, H2",
+      "freqtrade, intelligent-trading-bot, iActivator are forks (excluded)",
+      "BRA company agents API: 21 agents, matches founder-confirmed count",
+      "Board URLs for BRA, PAP, HTF all HTTP 200 (2026-12-20)",
+      "PAP and HTF names/descriptions founder-confirmed on BRA-78 (2026-12-20); publish gate cleared",
+      "All four board URLs re-checked HTTP 200 for pack v4 (2026-12-20), including the fourth company board",
+      "Board URLs removed from company entries per founder no-links directive; retained in meta.boardProvenance as internal provenance only",
+      "Fourth company name confirmed by founder 2026-12-21; facts.json updated (status=live, badge \"Live board\", no ticker, agentCount null)"
+    ],
+    "boardProvenance": {
+      "note": "Internal provenance and verification only. Founder directive (BRA-78, 2026-12-20 08:23 UTC): never render these as links on company cards.",
+      "checkedAt": "2026-12-20",
+      "urls": {
+        "bra": "https://162.243.107.27/BRA/issues?view=all",
+        "pap": "https://167.71.122.188/PAP/dashboard",
+        "htf": "https://167.71.122.188/HTF/issues?view=all",
+        "social-media-marketing": "https://104.248.74.171.sslip.io/"
+      }
+    }
+  }
+}

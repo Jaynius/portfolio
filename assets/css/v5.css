@@ -1,0 +1,144 @@
+/* ==========================================================================
+   v5 — CRAZIER POPUPS + CHAMFERED TECH FRAMES
+   BRA-84. Holographic centered modal on dial click (founder v5 reversal of
+   the v2 popup ban). Emissive cyan line-art on black, white-hot bloom,
+   chamfered cut-corner frames, corner brackets/ticks, dense mono micro-type.
+   Reduced-motion: popups appear instantly (no scan/decode/draw/flash).
+   ========================================================================== */
+:root{
+  --v5-cyan:var(--cy,#22D3EE);
+  --v5-line:rgba(34,211,238,.55);
+  --v5-glow:0 0 34px rgba(34,211,238,.28),0 0 90px rgba(34,211,238,.16),inset 0 0 44px rgba(34,211,238,.10);
+}
+
+/* ---- chamfered tech frames (layer onto existing panels) ---------------- */
+.cockpit .panel{position:relative;border-radius:0;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+/* corner ticks (crosshair marks) on the main stage panels */
+.cockpit .panel::after{
+  content:"";position:absolute;inset:3px;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(var(--v5-line),var(--v5-line)) 0 0/12px 1px no-repeat,
+    linear-gradient(var(--v5-line),var(--v5-line)) 0 0/1px 12px no-repeat,
+    linear-gradient(var(--v5-line),var(--v5-line)) 100% 0/12px 1px no-repeat,
+    linear-gradient(var(--v5-line),var(--v5-line)) 100% 0/1px 12px no-repeat,
+    linear-gradient(var(--v5-line),var(--v5-line)) 0 100%/12px 1px no-repeat,
+    linear-gradient(var(--v5-line),var(--v5-line)) 0 100%/1px 12px no-repeat,
+    linear-gradient(var(--v5-line),var(--v5-line)) 100% 100%/12px 1px no-repeat,
+    linear-gradient(var(--v5-line),var(--v5-line)) 100% 100%/1px 12px no-repeat;
+  opacity:.5;
+}
+
+/* ==========================================================================
+   HOLOGRAPHIC POPUP
+   ========================================================================== */
+/* v6: the popup is an ANCHORED callout — positioned next to the invoking
+   dial by cockpit.js (right/left/below/above, flip + clamp). There is NO
+   backdrop: the cockpit stays fully visible and interactive around it.
+   .holo is a positioning context for the anchored panel. */
+.holo{position:fixed;inset:0;width:auto;max-height:none;overflow:visible;z-index:70;pointer-events:none}
+.holo[hidden]{display:none}
+
+/* the chamfered holo box (JS sets left/top/width/max-height per anchor) */
+.holo__box{
+  position:absolute;width:clamp(300px,26vw,400px);max-height:70vh;
+  pointer-events:auto;
+  display:flex;flex-direction:column;transform-origin:center center;
+  background:
+    linear-gradient(180deg,rgba(10,18,34,.92),rgba(6,11,24,.95)),
+    repeating-linear-gradient(0deg,rgba(34,211,238,.05) 0 1px,transparent 1px 3px);
+  border:1px solid var(--v5-line);
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px);
+  box-shadow:0 0 0 1px rgba(34,211,238,.14),var(--v5-glow);
+  overflow-y:auto;
+}
+/* inner second border (double-line callout) */
+.holo__box::before{content:"";position:absolute;inset:6px;pointer-events:none;z-index:2;border:1px solid rgba(34,211,238,.22);
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+
+/* border draw-on (SVG rect stroke) */
+.holo__draw{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);pointer-events:none;z-index:3;overflow:visible}
+.holo__draw rect{fill:none;stroke:var(--v5-cyan);stroke-width:1.4;filter:drop-shadow(0 0 5px rgba(34,211,238,.9));stroke-dasharray:100;stroke-dashoffset:0}
+
+/* corner brackets (L ticks, brighter than panel ticks) */
+.holo__tick{position:absolute;width:18px;height:18px;z-index:4;pointer-events:none;filter:drop-shadow(0 0 4px rgba(34,211,238,.8))}
+.holo__tick--tl{top:-1px;left:-1px;border-top:2px solid var(--v5-cyan);border-left:2px solid var(--v5-cyan)}
+.holo__tick--tr{top:-1px;right:-1px;border-top:2px solid var(--v5-cyan);border-right:2px solid var(--v5-cyan)}
+.holo__tick--bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--v5-cyan);border-left:2px solid var(--v5-cyan)}
+.holo__tick--br{bottom:-1px;right:-1px;border-bottom:2px solid var(--v5-cyan);border-right:2px solid var(--v5-cyan)}
+
+/* scan wipe (bright line top->bottom) */
+.holo__scan{position:absolute;left:0;right:0;top:0;height:42%;pointer-events:none;z-index:4;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(180deg,transparent,rgba(120,240,255,.34) 78%,rgba(200,250,255,.75) 99%,transparent)}
+/* bloom flash */
+.holo__flash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(80% 60% at 50% 30%,rgba(120,240,255,.5),transparent 70%)}
+
+/* header */
+.holo__head{position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px 10px;flex:0 0 auto;
+  border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(34,211,238,.10),transparent 60%)}
+.holo__tag{font:600 10px/1 var(--f-mono);letter-spacing:.16em;color:var(--v5-cyan);border:1px solid var(--v5-line);
+  padding:4px 7px;background:rgba(34,211,238,.08);text-shadow:0 0 8px rgba(34,211,238,.6);white-space:nowrap}
+.holo__ttl{margin:0;flex:1 1 auto;min-width:0;font:800 clamp(15px,1.7vw,19px)/1 var(--f-disp);letter-spacing:.14em;color:var(--tx);
+  text-shadow:0 0 12px rgba(34,211,238,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.holo__code{flex:0 0 auto;font:600 10px/1 var(--f-mono);letter-spacing:.14em;color:var(--tx2)}
+.holo__desc{position:absolute;left:0;right:0;top:100%;margin:0;padding:0 16px 2px;font:500 9px/1.2 var(--f-mono);
+  letter-spacing:.08em;color:var(--tx3);opacity:.7}
+.holo__x{position:relative;z-index:6;flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;
+  background:transparent;border:1px solid var(--v5-line);color:var(--tx);font:600 18px/1 var(--f-mono);
+  transition:color .15s,border-color .15s,box-shadow .15s,transform .12s}
+.holo__x:hover{color:var(--v5-cyan);border-color:var(--v5-cyan);box-shadow:0 0 14px rgba(34,211,238,.4);transform:scale(1.06)}
+.holo__x:focus-visible{outline:2px solid var(--v5-cyan);outline-offset:2px}
+
+/* body */
+.holo__body{position:relative;z-index:5;overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1 1 auto;padding:14px 16px 16px}
+.holo__body .holo-panel{display:block}
+.holo__body .holo-panel[hidden]{display:none}
+.holo__body .pane-label{display:block;margin-bottom:8px}
+
+/* ---- open / close animation -------------------------------------------- */
+.holo.is-open .holo__box{animation:holo-in .34s cubic-bezier(.2,.9,.25,1.2) both}
+.holo.is-open .holo__draw rect{animation:holo-draw .5s ease-out both}
+.holo.is-open .holo__scan{animation:holo-scan .55s ease-out .05s both}
+.holo.is-open .holo__flash{animation:holo-flash .5s ease-out both}
+.holo.is-open .holo__tick{animation:holo-tick .4s ease-out both}
+.holo.is-closing .holo__box{animation:holo-out .24s ease-in both}
+
+@keyframes holo-in{0%{opacity:0;transform:scale(.96) translateY(8px)}60%{opacity:1}100%{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes holo-out{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.97) translateY(6px)}}
+@keyframes holo-draw{0%{stroke-dashoffset:100;opacity:0}12%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes holo-scan{0%{opacity:0;transform:translateY(-100%)}18%{opacity:1}100%{opacity:0;transform:translateY(260%)}} 
+@keyframes holo-flash{0%{opacity:0}22%{opacity:.9}100%{opacity:0}}
+@keyframes holo-tick{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+
+/* typewriter/decode body reveal (byte-exact final text — content is real DOM
+   text, only visually resolved, so it can never diverge) */
+.holo.is-open .holo-panel.is-live{animation:holo-decode-in .46s steps(20,end) both}
+@keyframes holo-decode-in{0%{opacity:.1;filter:blur(3px) contrast(1.4)}100%{opacity:1;filter:blur(0) contrast(1)}}
+
+/* contact form + content fit inside the popup */
+.holo__body .ct__form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.holo__body .ct__group:nth-child(3){grid-column:1/-1}
+.holo__body .ct__send,.holo__body .ct__status{grid-column:1/-1}
+.holo__body .ct__lines{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.holo__body .gh-heat svg{width:100%;height:auto;max-height:120px}
+
+/* ---- reduced motion: instant, no scan/decode/flash/draw ---------------- */
+@media (prefers-reduced-motion:reduce){
+  .holo__box,.holo__draw rect,.holo__scan,.holo__flash,.holo__tick,.holo-panel{animation:none!important}
+  .holo.is-open .holo__box{opacity:1;transform:none}
+  .holo.is-open .holo__scan,.holo.is-open .holo__flash{opacity:0}
+  .holo.is-open .holo__draw rect{stroke-dashoffset:0;opacity:1}
+}
+
+/* ---- mobile: popup fits the viewport, inner scroll only ----------------- */
+@media (max-width:520px){
+  .holo__box{width:calc(100vw - 12px);max-height:86vh;
+    clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+  .holo__tick{width:14px;height:14px}
+  .holo__head{padding:10px 12px 8px;gap:8px}
+  .holo__desc{display:none}
+  .holo__body{padding:12px}
+  .holo__body .ct__form,.holo__body .ct__lines{grid-template-columns:1fr}
+  .holo__body .ct__group:nth-child(3){grid-column:auto}
+}

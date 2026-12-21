@@ -9,6 +9,9 @@
    - Respects prefers-reduced-motion everywhere.
    ============================================================ */
 import { initGithubSection } from "../../data/github.js";
+import { initJarvis, initJarvisData } from "./jarvis.js";
+import { initCyberpunk } from "./cyberpunk.js";
+import { initDashboard } from "./dashboard.js";
 
 (function () {
   "use strict";
@@ -270,6 +273,11 @@ import { initGithubSection } from "../../data/github.js";
 
   /* ---------------- Boot ---------------- */
   function boot() {
+    /* JARVIS command-centre layer first so the boot overlay lands on the
+       very first frame; it fails soft and never blocks the site. */
+    initJarvis();
+    initCyberpunk();
+    initDashboard();
     initNav();
     initScrollspy();
     initReveal();
@@ -277,7 +285,12 @@ import { initGithubSection } from "../../data/github.js";
     initSkillMatrix();
     initTilt();
     initContactForm();
-    initGithubSection().then(initCounters);
+    /* Constellation + reactor need the positioned skill chips and the
+       rendered GitHub snapshot, so they run in the data phase. */
+    initGithubSection().then(function () {
+      initCounters();
+      initJarvisData();
+    });
   }
 
   if (doc.readyState === "loading") {

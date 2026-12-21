@@ -1,0 +1,278 @@
+/* ==========================================================================
+   BRA-84 v4 — "vivify" ambient + interactivity layer (layers on v3, no
+   layout changes). All LOOPING animations are transform/opacity only
+   (compositor-friendly). One-shot draw-ins may use stroke-dashoffset /
+   scaleX / opacity and finish deterministically at the real values.
+   Under prefers-reduced-motion the JS engine starts nothing and the rules
+   at the bottom kill every v4 effect statically.
+   ========================================================================== */
+
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+/* ---- ignition: panels power on in sequence when the boot overlay lifts -- */
+html.v-on .panel{
+  animation: vIgnite .34s cubic-bezier(.25,.8,.3,1) both;
+  animation-delay: calc(var(--v-i, 0) * 40ms);
+}
+html.v-done .panel{ animation: none; }
+@keyframes vIgnite{
+  0%  { opacity: 0; transform: translateY(5px) scale(.988); filter: brightness(2.1) saturate(1.5); }
+  55% { opacity: 1; }
+  100%{ opacity: 1; transform: none; filter: none; }
+}
+
+/* ---- ambient field (behind the cockpit glass) -------------------------- */
+#v-fx{ position: fixed; inset: -24px; z-index: 0; pointer-events: none; overflow: hidden; }
+#v-fx canvas{ position: absolute; inset: 0; width: 100%; height: 100%; }
+#v-grid{
+  position: absolute; left: -50%; top: -50%; width: 200%; height: 200%;
+  background-image:
+    linear-gradient(rgba(56,189,248,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: vGrid 16s linear infinite;
+  will-change: transform;
+}
+@keyframes vGrid{ to{ transform: translate3d(48px, 48px, 0); } }
+#cockpit{ position: relative; z-index: 1; }
+
+/* screen scanline sweep (above all panels, pure transform) */
+#v-scan{
+  position: fixed; left: 0; right: 0; top: 0; height: 88px; z-index: 55;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(34,211,238,.06) 55%,
+    rgba(34,211,238,.14) 58%, rgba(34,211,238,.04) 63%, transparent);
+  transform: translate3d(0, -120px, 0);
+  animation: vScan 8.5s linear infinite;
+  will-change: transform;
+}
+@keyframes vScan{
+  0%  { transform: translate3d(0, -120px, 0); opacity: 0; }
+  6%  { opacity: 1; }
+  94% { opacity: 1; }
+  100%{ transform: translate3d(0, calc(100vh + 120px), 0); opacity: 0; }
+}
+
+/* breathing panel glow (opacity only) */
+.panel::after{
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 18px rgba(34,211,238,.05), 0 0 16px rgba(34,211,238,.09);
+  opacity: .25;
+  animation: vBreathe 5.6s ease-in-out infinite;
+  animation-delay: calc(var(--v-i, 0) * -0.8s);
+}
+@keyframes vBreathe{ 0%,100%{ opacity: .18; } 50%{ opacity: .55; } }
+
+/* ---- map extras: 3D-tilted radar, plasma-torus reactor, flare, packets - */
+.v-radarw, .v-reactorw{ position: absolute; pointer-events: none; z-index: 0; }
+.v-radarw{
+  left: 50%; top: 50%; width: min(72%, 60vh); aspect-ratio: 1;
+  transform: translate(-50%,-50%) perspective(640px) rotateX(56deg);
+}
+.v-radarw::before{
+  content:""; position:absolute; inset:0; border-radius:50%; opacity:.5;
+  background-image: radial-gradient(rgba(34,211,238,.55) 1px, transparent 1.5px);
+  background-size: 7.2% 7.2%;
+  -webkit-mask: radial-gradient(circle, transparent 24%, #000 25%, #000 74%, transparent 75%);
+  mask: radial-gradient(circle, transparent 24%, #000 25%, #000 74%, transparent 75%);
+}
+.v-radar{
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(34,211,238,.34), rgba(34,211,238,.06) 55deg, transparent 125deg);
+  -webkit-mask: radial-gradient(circle, transparent 25%, #000 26%, #000 72%, transparent 73%);
+  mask: radial-gradient(circle, transparent 25%, #000 26%, #000 72%, transparent 73%);
+  animation: vSpin 6.5s linear infinite;
+  will-change: transform;
+}
+.v-reactorw{ left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(44%, 32vh); aspect-ratio: 1; }
+.v-reactor{
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(34,211,238,.7), rgba(150,245,255,.25) 42deg,
+    transparent 112deg, transparent 222deg, rgba(217,70,239,.55) 296deg, transparent 346deg);
+  -webkit-mask: radial-gradient(circle, transparent 50%, #000 52%, #000 62%, transparent 64%);
+  mask: radial-gradient(circle, transparent 50%, #000 52%, #000 62%, transparent 64%);
+  filter: drop-shadow(0 0 7px rgba(34,211,238,.75));
+  animation: vSpin 10s linear infinite reverse;
+  will-change: transform;
+}
+.v-reactor-glow{
+  position: absolute; inset: 10%; border-radius: 50%; mix-blend-mode: screen; filter: blur(2px);
+  background: radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(34,211,238,.6) 20%,
+    rgba(34,211,238,.2) 46%, transparent 70%);
+  animation: vPulse 3.2s ease-in-out infinite;
+}
+.v-flare{
+  position: absolute; inset: 0; border-radius: 50%; opacity: 0; transform: scale(.5);
+  background: radial-gradient(circle, rgba(34,211,238,.30), transparent 62%);
+}
+.v-flare.go{ animation: vFlare .85s ease-out; }
+@keyframes vSpin{ to{ transform: rotate(360deg); } }
+@keyframes vPulse{ 0%,100%{ transform: scale(1); opacity: .65; } 50%{ transform: scale(1.14); opacity: 1; } }
+@keyframes vFlare{ 0%{ opacity: .95; transform: scale(.55); } 100%{ opacity: 0; transform: scale(1.8); } }
+
+/* energy packets flowing along the routes (transform only) */
+.v-pkt{
+  position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--cy); box-shadow: 0 0 9px 2px rgba(34,211,238,.55);
+  pointer-events: none; z-index: 1; will-change: transform;
+}
+.v-pkt--mag{ background: var(--mg); box-shadow: 0 0 9px 2px rgba(217,70,239,.55); }
+
+/* v5: 3D wireframe hero hologram (canvas, additive cyan, desktop only) */
+#v-holo{
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: .9;
+}
+
+/* node hover brighten (micro-interaction) */
+.node .node__halo{ transition: opacity .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.node:hover .node__halo, .node:focus-visible .node__halo{
+  opacity: 1; border-color: rgba(34,211,238,.95); box-shadow: 0 0 14px rgba(34,211,238,.5);
+}
+.node--pj:hover .node__halo, .node--pj:focus-visible .node__halo{
+  border-color: rgba(217,70,239,.9); box-shadow: 0 0 14px rgba(217,70,239,.45);
+}
+.node .node__dot{ transition: transform .18s ease; }
+.node:hover .node__dot{ transform: scale(1.08); }
+
+/* ---- dials: rotary spin on activation, glow when open ------------------ */
+.dial{ position: relative; }
+.dial__arc{ transition: transform .55s cubic-bezier(.22,.9,.3,1.18); will-change: transform; }
+.dial:hover{ border-color: rgba(34,211,238,.5); box-shadow: 0 0 14px rgba(34,211,238,.18); }
+.dial.is-on{ border-color: rgba(34,211,238,.6); box-shadow: 0 0 16px rgba(34,211,238,.28); }
+
+/* click pulse ring (transform/opacity one-shot) */
+.v-ping{
+  position: absolute; left: 50%; top: 50%; width: 92%; aspect-ratio: 1;
+  border-radius: 50%; border: 1.5px solid rgba(34,211,238,.85);
+  transform: translate(-50%,-50%) scale(.4); opacity: 0; pointer-events: none;
+}
+.v-ping--mag{ border-color: rgba(217,70,239,.85); }
+.v-ping.go{ animation: vPing .55s ease-out; }
+@keyframes vPing{
+  0%  { opacity: .9; transform: translate(-50%,-50%) scale(.4); }
+  100%{ opacity: 0;  transform: translate(-50%,-50%) scale(1.6); }
+}
+
+/* ---- panel materialization (glitch flicker + scan sweep) --------------- */
+.deck-panel, .pj-card, .co-card{ position: relative; }
+.v-px{ position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 5; }
+.v-px::before{
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 46%;
+  background: linear-gradient(180deg, transparent, rgba(34,211,238,.08) 65%, rgba(34,211,238,.30));
+  transform: translateY(-140%); opacity: 0;
+}
+.v-px.go::before{ animation: vPanelSweep .6s cubic-bezier(.3,.7,.3,1); }
+@keyframes vPanelSweep{
+  0%  { transform: translateY(-140%); opacity: 1; }
+  100%{ transform: translateY(240%); opacity: 0; }
+}
+.deck-panel.v-flash{ animation: vGlitch .28s steps(2, end); }
+@keyframes vGlitch{
+  0%  { filter: brightness(1.7) contrast(1.08); }
+  50% { filter: brightness(.85); }
+  100%{ filter: brightness(1); }
+}
+
+/* heatmap shimmer sweep (one-shot when the GitHub panel opens) */
+.v-heat{ position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.v-heat::before{
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 36%;
+  background: linear-gradient(90deg, transparent, rgba(34,211,238,.16), transparent);
+  transform: translateX(-150%);
+}
+.v-heat.go::before{ animation: vHeatSweep 1s ease-in-out; }
+@keyframes vHeatSweep{ 0%{ transform: translateX(-150%); } 100%{ transform: translateX(320%); } }
+
+/* tooltip lines resolve in sequence under the decode */
+#map-tip-body.v-tip-in > *{ opacity: 0; }
+#map-tip-body.v-tip-in.go > *{
+  animation: vTipLine .26s ease-out forwards;
+  animation-delay: calc(var(--v-i, 0) * 55ms);
+}
+@keyframes vTipLine{ from{ opacity: 0; transform: translateY(3px); } to{ opacity: 1; transform: none; } }
+
+/* ---- command palette --------------------------------------------------- */
+#v-pal-veil{
+  position: fixed; inset: 0; z-index: 90; background: rgba(3,6,14,.5);
+  backdrop-filter: blur(2px);
+}
+#v-palette{
+  position: fixed; z-index: 100; top: 9%; left: 50%;
+  width: min(600px, 92vw); max-height: 64vh;
+  transform: translateX(-50%) translateY(-10px) scale(.985);
+  opacity: 0; visibility: hidden;
+  display: flex; flex-direction: column;
+  background: rgba(9,14,30,.94); border: 1px solid rgba(56,189,248,.45);
+  border-radius: 14px;
+  box-shadow: 0 0 44px rgba(34,211,238,.16), 0 20px 60px rgba(0,0,0,.55);
+  transition: opacity .16s ease-out, transform .16s ease-out, visibility .16s;
+}
+#v-palette.open{ opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0) scale(1); }
+#v-pal-head{ display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); }
+#v-pal-head .v-pal-k{ font-family: var(--f-hud); font-size: 9px; letter-spacing: .22em; color: var(--tx3); flex: none; }
+#v-pal-in{
+  flex: 1; min-width: 0; background: transparent; border: none; outline: none;
+  color: var(--tx); font-family: var(--f-body); font-size: 13px; letter-spacing: .02em;
+}
+#v-pal-in::placeholder{ color: var(--tx3); }
+#v-pal-list{ overflow-y: auto; overscroll-behavior: contain; padding: 6px; margin: 0; list-style: none; }
+.v-pal-item{
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px;
+  padding: 8px 10px; background: transparent; border: 1px solid transparent;
+  border-radius: 8px; color: var(--tx2); font-family: var(--f-body);
+  font-size: 12.5px; text-align: left; cursor: pointer;
+}
+.v-pal-item .v-pal-ic{ font-family: var(--f-mono); font-size: 10px; color: var(--cy); width: 30px; flex: none; }
+.v-pal-item .v-pal-hint{ margin-left: auto; font-family: var(--f-hud); font-size: 8.5px; letter-spacing: .14em; color: var(--tx3); flex: none; }
+.v-pal-item.sel{ background: rgba(34,211,238,.10); border-color: rgba(34,211,238,.4); color: var(--tx); }
+#v-pal-empty{ padding: 14px 12px; font-family: var(--f-hud); font-size: 10px; letter-spacing: .18em; color: var(--tx3); }
+#v-pal-btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 34px; min-width: 34px; padding: 0 9px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(56,189,248,.35); background: rgba(13,20,38,.6);
+  color: var(--tx2); font-family: var(--f-hud); font-size: 9px; letter-spacing: .14em;
+  transition: color .15s, border-color .15s, box-shadow .15s;
+}
+#v-pal-btn:hover{ color: var(--tx); border-color: rgba(34,211,238,.6); box-shadow: 0 0 12px rgba(34,211,238,.25); }
+@media (max-width: 640px){ #v-pal-btn{ min-height: 40px; min-width: 40px; } }
+
+/* ---- rail: session uptime chip + live feed ticker ---------------------- */
+.rail__up{
+  display: inline-block; margin-left: 7px; padding: 1px 5px;
+  border: 1px solid rgba(52,211,153,.35); border-radius: 5px; color: var(--ok);
+  font-family: var(--f-hud); font-size: 8px; letter-spacing: .12em;
+}
+#v-ticker{
+  position: absolute; left: 8px; bottom: 6px; z-index: 4; max-width: 52%;
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 8px; border-radius: 7px;
+  background: rgba(7,11,22,.78); border: 1px solid rgba(56,189,248,.22);
+  font-family: var(--f-hud); font-size: 8.5px; letter-spacing: .1em;
+  color: var(--tx2); white-space: nowrap; overflow: hidden; pointer-events: none;
+}
+#v-ticker .v-live{
+  width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--mg);
+  box-shadow: 0 0 7px rgba(217,70,239,.8);
+  animation: vBlink 1.6s ease-in-out infinite;
+}
+#v-ticker > span:last-child{ overflow: hidden; text-overflow: ellipsis; }
+@keyframes vBlink{ 0%,100%{ opacity: 1; } 50%{ opacity: .3; } }
+@media (max-width: 640px){ #v-ticker{ max-width: 44%; font-size: 8px; } }
+
+/* skill gauges: conic fill draws from 0 to the real depth */
+.sk-gauge::before{ transition: --p .9s cubic-bezier(.3,.7,.3,1); }
+
+/* ---- pause every animation while the tab is hidden --------------------- */
+html.v-paused *{ animation-play-state: paused !important; }
+
+/* ---- reduced motion: the entire v4 layer goes inert/static ------------- */
+@media (prefers-reduced-motion: reduce){
+  #v-fx, #v-scan, .v-radarw, .v-reactorw, .v-pkt, #v-ticker .v-live{ display: none !important; }
+  html.v-on .panel{ animation: none !important; }
+  .panel::after{ animation: none !important; opacity: .2; }
+  #v-palette{ transition: none !important; }
+  .v-ping, .v-flare, .v-px::before, .v-heat::before{ animation: none !important; }
+  .dial__arc{ transition: none !important; }
+  .sk-gauge::before{ transition: none !important; }
+}
